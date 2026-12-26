@@ -24,7 +24,9 @@
 ## Exceções
 
 **E1. Arquivo ilegível ou incompatível (passo 2):** o sistema informa o motivo e encerra sem alterar os dados.
+
 **E2. Nenhuma linha aceita (passo 4):** o sistema exibe os motivos das rejeições, não oferece a confirmação e encerra sem alterar os dados.
+
 **E3. Falha na gravação (passo 6):** o sistema desfaz o lote, informa que nenhuma medição foi gravada e encerra o caso.
 
 ## Pós-condições
