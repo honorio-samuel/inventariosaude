@@ -1,6 +1,6 @@
 # Inventário e Saúde de Rede — Etapa 1: Requisitos e Regras
 
-Versão 1.0 (congelada) · 23/12/2026 · Projeto individual
+Versão 1.1 (congelada) · 25/12/2026 · Projeto individual
 
 ## Visão e escopo da v1
 
@@ -10,7 +10,7 @@ O sistema responde a três perguntas sobre uma rede: **o que existe, onde está 
 
 **Fora da v1:** descoberta automática de rede, ping ou SNMP em tempo real, notificações, múltiplas organizações e autenticação real.
 
-**Arquitetura local:** Node.js e React, com persistência em JSON por meio de um servidor ou adaptador de repositório. Scripts auxiliares em Python geram arquivos CSV ou JSON de medições para importação controlada. O ambiente de desenvolvimento das etapas de implementação é o VS Code.
+**Arquitetura local:** Node.js e React, com persistência em JSON por meio de um servidor ou adaptador de repositório. Scripts auxiliares em Python geram arquivos CSV ou JSON de medições para importação controlada. O ambiente de desenvolvimento das etapas de implementação é o VS Code. Antes da implementação, as telas são prototipadas no Figma.
 
 O navegador não executa ping (ICMP) nem consultas SNMP. Por isso, na v1 as medições são **digitadas ou importadas de arquivos**, inclusive os gerados pelos scripts Python.
 
@@ -31,14 +31,14 @@ Nas tabelas, **Todos** significa Administrador, Técnico e Leitor. As permissõe
 
 | ID | Requisito | Ator(es) | Prior. |
 | --- | --- | --- | --- |
-| RF01 | Cadastrar, editar e inativar locais com nome, tipo (unidade, prédio, sala, setor, rack, bancada etc.) e local pai, respeitando o máximo de 3 níveis (RN01). | Administrador | E |
+| RF01 | Cadastrar, editar e inativar locais com nome, tipo (unidade, prédio, sala, setor, rack, bancada ou outro) e local pai (vazio na raiz), respeitando o máximo de 3 níveis (RN01). | Administrador | E |
 | RF02 | Exibir a hierarquia de locais e permitir navegar por ela, mostrando os ativos de um local e de seus sublocais. | Todos | E |
 
 ### Ativos e interfaces
 
 | ID | Requisito | Ator(es) | Prior. |
 | --- | --- | --- | --- |
-| RF03 | Cadastrar e editar ativos com nome, tipo, local, fabricante, modelo, patrimônio ou série, criticidade, situação e notas técnicas. | Administrador, Técnico | E |
+| RF03 | Cadastrar e editar ativos com nome, tipo (estação, servidor, switch, roteador, access point, impressora, câmera, PDV ou outro), local, fabricante, modelo, patrimônio ou série, criticidade (baixa, média ou alta), situação e notas técnicas. O Técnico alterna a situação apenas entre em uso e em manutenção; desativar e reativar seguem o RF04. | Administrador, Técnico | E |
 | RF04 | Desativar e reativar um ativo, preservando seu histórico. | Administrador | E |
 | RF05 | Cadastrar, editar e inativar interfaces (uma ou mais por ativo): nome, meio (cabo, Wi-Fi, fibra), MAC, tipo de endereçamento (fixo ou DHCP), IP e prefixo (opcionais em DHCP), VLAN opcional e indicação de interface principal. | Administrador, Técnico | E |
 | RF06 | Listar ativos com busca textual, filtros (local, tipo, saúde, situação, criticidade), ordenação e paginação. | Todos | E |
@@ -48,18 +48,18 @@ Nas tabelas, **Todos** significa Administrador, Técnico e Leitor. As permissõe
 
 | ID | Requisito | Ator(es) | Prior. |
 | --- | --- | --- | --- |
-| RF08 | Registrar uma medição por interface: data e hora, alcançável (sim ou não), latência, perda de pacotes, origem (manual ou importada) e observação. | Administrador, Técnico | E |
+| RF08 | Registrar uma medição por interface: data e hora, alcançável (sim ou não), latência, perda de pacotes, origem (manual ou importada, preenchida pelo sistema) e observação. A medição é validada antes da gravação (RN14 e RN15); se inválida, é recusada com o motivo. | Administrador, Técnico | E |
 | RF08b | Importar medições em lote de arquivo CSV ou JSON gerado por script Python, com prévia e confirmação. Arquivo ilegível ou com formato ou versão incompatível é rejeitado por inteiro. Nos demais, cada linha é validada (RN14 a RN17) e as aceitas são gravadas em lote (transação de lote das válidas: se a gravação falhar, nenhuma é gravada). Uma linha com a mesma interface e a mesma data e hora de uma medição existente, ou de outra linha do arquivo, é rejeitada. Um relatório lista linhas aceitas, rejeitadas e descartadas pelo limite de histórico, com o motivo. | Administrador, Técnico | I |
 | RF09 | Calcular a saúde da interface e do ativo a partir da última medição, conforme RN06 a RN09. | Sistema | E |
-| RF10 | Exibir um painel com totais por estado de saúde e por local, destacando ativos críticos com problema. | Todos | I |
+| RF10 | Exibir um painel com totais por estado de saúde e por local, destacando ativos de criticidade alta com problema. | Todos | I |
 | RF11 | Permitir configurar os limites de latência, perda e validade da medição. | Administrador | D |
 
 ### Ocorrências
 
 | ID | Requisito | Ator(es) | Prior. |
 | --- | --- | --- | --- |
-| RF12 | Abrir ocorrência vinculada a um ativo, com título, descrição, tipo (incidente ou manutenção), severidade e responsável. | Administrador, Técnico | E |
-| RF13 | Atualizar a ocorrência e registrar comentários e mudanças de estado, mantendo o histórico. | Administrador, Técnico | E |
+| RF12 | Abrir ocorrência vinculada a um ativo, com título, descrição, tipo (incidente ou manutenção), severidade (baixa, média, alta ou crítica) e responsável opcional (usuário ativo com perfil Técnico ou Administrador). A ocorrência nasce Aberta, com autor e data preenchidos pelo sistema. | Administrador, Técnico | E |
+| RF13 | Atualizar a ocorrência e registrar comentários (com autor e data) e mudanças de estado, mantendo o histórico. Passar para Em andamento exige responsável. | Administrador, Técnico | E |
 | RF14 | Listar ocorrências com filtros por estado, severidade, ativo, local e período. | Todos | I |
 
 ### Acesso, auditoria e dados
@@ -67,7 +67,7 @@ Nas tabelas, **Todos** significa Administrador, Técnico e Leitor. As permissõe
 | ID | Requisito | Ator(es) | Prior. |
 | --- | --- | --- | --- |
 | RF15 | Selecionar um usuário fictício para entrar no sistema (login simulado) e aplicar seu perfil. | Todos | E |
-| RF16 | Cadastrar e inativar usuários e definir seus perfis. | Administrador | I |
+| RF16 | Cadastrar e inativar usuários, com nome, identificador único, perfil e situação (ativo ou inativo). | Administrador | I |
 | RF17 | Mascarar dados sensíveis conforme o perfil e permitir revelação temporária a quem tiver permissão. | Sistema (mascara); Administrador, Técnico (revelam) | E |
 | RF18 | Registrar e consultar a trilha de auditoria, com filtros por usuário, ação e período. | Sistema (registra); Administrador (consulta) | I |
 | RF19 | Exportar e importar a base em JSON, validando o arquivo antes de substituir os dados. | Administrador | E |
@@ -116,27 +116,27 @@ Nas tabelas, **Todos** significa Administrador, Técnico e Leitor. As permissõe
 ### Decisões e adiamentos
 
 - **Persistência:** JSON local acessado pela camada Node.js, por meio do adaptador de repositório.
-- **IPv6:** adiado para a v1.1, com o campo previsto no modelo.
+- **IPv6:** adiado para uma versão futura do sistema, com o campo previsto no modelo.
 
 ## 3. Regras de Negócio
 
 | ID | Regra |
 | --- | --- |
-| RN01 | A hierarquia de locais tem no máximo 3 níveis (ex.: Unidade → Setor ou Sala → Ponto ou Rack) e não admite ciclos. O local raiz representa uma unidade (prédio, filial ou residência). |
+| RN01 | A hierarquia de locais tem no máximo 3 níveis (ex.: Unidade → Setor ou Sala → Ponto ou Rack) e não admite ciclos. O local raiz é sempre do tipo unidade (prédio, filial ou residência). |
 | RN02 | Local com sublocais ou ativos ativos não pode ser inativado. |
 | RN03 | Todo ativo pertence a exatamente um local e tem no máximo uma interface principal. |
 | RN04 | MAC é único entre interfaces ativas; interfaces inativadas preservam o histórico e não bloqueiam o reuso. IP fixo é único entre interfaces ativas **da mesma unidade**. Em interfaces DHCP, o IP é opcional. Reativar uma interface ou mudar o ativo de unidade exige nova verificação de unicidade. |
 | RN05 | **Situação** (em uso, em manutenção, desativado) é informada por uma pessoa. **Saúde** (ativo, degradado, offline, desconhecido) é calculada. |
 | RN06 | Interface offline: última medição não alcançável ou com 100% de perda. |
 | RN07 | Interface degradada: alcançável, com latência acima de 100 ms ou perda acima de 2% (valores iniciais, ajustáveis). |
-| RN08 | Saúde desconhecida: sem medição ou com a última há mais de 24 horas. Nos demais casos, a interface está ativa. |
+| RN08 | Saúde desconhecida: sem medição ou com a última há mais de 24 horas. Essa condição prevalece sobre RN06 e RN07. Se nenhuma das três se aplicar, a interface está ativa. |
 | RN09 | Saúde do ativo, pela primeira condição verdadeira: (1) sem interface principal → desconhecido; (2) principal offline → offline; (3) principal desconhecida → desconhecido; (4) principal degradada → degradado; (5) principal ativa e alguma secundária degradada ou offline → degradado; (6) caso contrário → ativo. Interfaces inativadas não entram no cálculo. |
 | RN10 | Ativo em manutenção não entra nos alertas do painel; ativo desativado não recebe novas medições. |
-| RN11 | Estados da ocorrência: Aberta → Em andamento → Resolvida. Aberta ou Em andamento podem ser canceladas; Resolvida pode ser reaberta com justificativa. |
+| RN11 | Estados da ocorrência: Aberta → Em andamento → Resolvida. Aberta ou Em andamento podem ser canceladas; Resolvida pode ser reaberta com justificativa e volta para Em andamento. Cancelada é um estado final. |
 | RN12 | Resolver uma ocorrência exige a descrição da solução. |
-| RN13 | Locais, ativos, interfaces e usuários são inativados, nunca excluídos fisicamente pela interface. Desativar um ativo inativa suas interfaces. Reativar o ativo não as reativa: cada uma é reativada manualmente, com nova verificação de unicidade (RN04), e não volta como principal se já houver outra. |
+| RN13 | Locais, ativos, interfaces e usuários são inativados, nunca excluídos fisicamente pela interface. Desativar um ativo inativa suas interfaces. Reativar o ativo não as reativa: cada uma é reativada manualmente, com nova verificação de unicidade (RN04), e não volta como principal se já houver outra. Na v1, locais e usuários inativados não são reativados. |
 | RN14 | Não há duas medições da mesma interface com a mesma data e hora, sejam manuais ou importadas. A comparação considera o instante, independentemente do fuso informado. |
-| RN15 | Medição válida: data e hora não futuras; perda entre 0 e 100%; latência maior ou igual a zero, obrigatória se alcançável e vazia se não alcançável. Não alcançável implica perda de 100%. |
+| RN15 | Medição válida: data e hora não futuras; perda entre 0 e 100%; latência maior ou igual a zero, obrigatória se alcançável e vazia se não alcançável. Alcançável exige perda menor que 100%; não alcançável implica perda de 100%. |
 | RN16 | Cada interface mantém as 50 medições com data e hora mais recentes, independentemente da ordem de registro. As mais antigas são descartadas. |
 | RN17 | Cada linha importada identifica a interface pelo identificador estável ou pelo MAC de uma interface ativa. Interface inexistente ou inativada, ou ativo desativado, rejeita a linha. |
 
@@ -192,7 +192,7 @@ Para Administrador e Técnico, “Sim” em IP, MAC e série significa mascarado
 | RC02 | Dados sensíveis aparecem mascarados por padrão, inclusive em listagens. Exemplos: IP 192.168.•••.•••, MAC com apenas os 3 primeiros octetos. |
 | RC03 | Revelar um dado sensível é uma ação explícita, temporária e auditada. |
 | RC04 | Para o Leitor, busca, ordenação e exportação não usam IP, MAC nem série, e nada pode permitir deduzir um valor mascarado. A busca textual considera somente os campos visíveis ao perfil. |
-| RC05 | A auditoria registra quem, quando, ação e registro afetado; também registra login, revelação, importação e exportação. |
+| RC05 | A auditoria registra quem, quando, ação e registro afetado; também registra login, revelação, importação e exportação, além das falhas de importação de medições, com o motivo. |
 | RC06 | A interface não permite editar nem apagar a auditoria, e os registros não copiam valores sensíveis. |
 | RC07 | Senhas, chaves Wi-Fi, comunidades SNMP e outras credenciais **não são armazenadas**, inclusive em notas, e os formulários alertam contra isso. Tokens, chaves de API e segredos de scripts ou importadores não podem constar em arquivos JSON versionados no Git. |
 | RC08 | Usuário inativo não entra no sistema. Deve existir sempre ao menos um Administrador ativo. |
@@ -211,13 +211,13 @@ O controle de acesso no frontend é **uma simulação**: quem tiver acesso ao co
 
 ## Decisões para congelar a Etapa 1
 
-| Nº | Decisão | Definição na versão 1.0 |
+| Nº | Decisão | Definição |
 | --- | --- | --- |
 | 1 | Arquitetura e persistência | Node.js e React, com JSON local via adaptador de repositório |
 | 2 | Medições | Até 50 por interface, com importação CSV ou JSON (RF08b) |
 | 3 | Ligações e grafos | Na v1, como incremento final (RF21 a RF23) |
 | 4 | Perfis | Administrador, Técnico e Leitor |
-| 5 | IPv6 | Adiado para a v1.1 |
+| 5 | IPv6 | Adiado para uma versão futura do sistema |
 | 6 | Situação e saúde | Separadas |
 | 7 | Monitor de recursos | Evolução após o grafo, incluída se o andamento permitir |
 
@@ -243,3 +243,15 @@ Com esta versão congelada, o projeto segue para a Etapa 2, o Diagrama de Casos 
 
 * **Topologia:** grafos como incremento final da v1 (RF21 a RF23, RNF15, RNF16, RN18 a RN20 e matriz).
 * **Evolução:** monitor de recursos registrado como possível inclusão posterior.
+
+## O que mudou da v1.0 para v1.1
+
+- **Medições:** validação explícita no RF08; alcançável exige perda menor que 100% (RN15).
+- **Saúde:** desconhecido prevalece sobre offline e degradado (RN08).
+- **Situação:** o Técnico alterna apenas entre em uso e em manutenção (RF03).
+- **Ocorrências:** responsável é um usuário ativo (RF12); reabertura volta para Em andamento e Cancelada é final (RN11).
+- **Auditoria:** falhas de importação passam a ser registradas (RC05).
+- **Nomenclatura:** itens adiados citam versão futura do sistema.
+- **Valores definidos:** tipos de local e de ativo, criticidade e severidade (RF01, RF03, RF10, RF12, RN01).
+- **Ocorrências e usuários:** estado inicial, autoria, responsável e dados do usuário (RF12, RF13, RF16).
+- **Processo:** protótipo no Figma antes da implementação; locais e usuários inativados não são reativados (RN13).
