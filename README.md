@@ -6,8 +6,8 @@ Sistema para mapear o que existe em uma rede, onde está e como está se comport
 
 | Etapa | Situação |
 |---|---|
-| 1. Requisitos | Concluída (v1.1) |
-| 2. Casos de uso | Em andamento |
+| 1. Requisitos | Concluída (v1.2) |
+| 2. Casos de uso | Concluída |
 | 3. Diagrama de classes | A fazer |
 | 4. Protótipo no Figma | A fazer |
 | 5. JSON fake e base | A fazer |
