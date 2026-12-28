@@ -1,6 +1,6 @@
 # Inventário e Saúde de Rede — Etapa 1: Requisitos e Regras
 
-Versão 1.1 (congelada) · 25/12/2026 · Projeto individual
+Versão 1.2 (congelada) · 27/12/2026 · Projeto individual
 
 ## Visão e escopo da v1
 
@@ -77,7 +77,7 @@ Nas tabelas, **Todos** significa Administrador, Técnico e Leitor. As permissõe
 
 | ID | Requisito | Ator(es) | Prior. |
 | --- | --- | --- | --- |
-| RF21 | Cadastrar, editar e inativar ligações entre interfaces de ativos. | Administrador, Técnico | I |
+| RF21 | Cadastrar, editar e inativar ligações entre interfaces de ativos. Cada ligação tem um código de enlace para etiquetagem, sugerido pelo sistema (ex.: ENL-0007) e editável, com busca por código. | Administrador, Técnico | I |
 | RF22 | Visualizar a topologia de uma unidade como grafo, com a saúde de cada ativo indicada por cor e texto. | Todos | I |
 | RF23 | Analisar a topologia: componentes conexos, pontos de articulação, pontes e simulação da falha de um ativo ou ligação, mostrando os grupos que ficam separados. | Administrador, Técnico | I |
 
@@ -142,7 +142,7 @@ Nas tabelas, **Todos** significa Administrador, Técnico e Leitor. As permissõe
 
 | ID | Regra de topologia |
 | --- | --- |
-| RN18 | Uma ligação une interfaces ativas de dois ativos diferentes da mesma unidade, sem repetir o mesmo par. Interface de cabo ou fibra tem no máximo uma ligação ativa; interface Wi-Fi pode ter várias. |
+| RN18 | Uma ligação une interfaces ativas de dois ativos diferentes da mesma unidade, sem repetir o mesmo par. Interface de cabo ou fibra tem no máximo uma ligação ativa; interface Wi-Fi pode ter várias. O código de enlace é único entre as ligações ativas da unidade. |
 | RN19 | Inativar uma interface ou mudar o ativo de unidade inativa as ligações afetadas, que não são reativadas automaticamente. |
 | RN20 | No grafo, ativos não desativados são vértices e ligações ativas são arestas não direcionadas. Ciclos são permitidos, pois representam redundância. |
 
@@ -255,3 +255,7 @@ Com esta versão congelada, o projeto segue para a Etapa 2, o Diagrama de Casos 
 - **Valores definidos:** tipos de local e de ativo, criticidade e severidade (RF01, RF03, RF10, RF12, RN01).
 - **Ocorrências e usuários:** estado inicial, autoria, responsável e dados do usuário (RF12, RF13, RF16).
 - **Processo:** protótipo no Figma antes da implementação; locais e usuários inativados não são reativados (RN13).
+
+## O que mudou da v1.1 para v1.2
+
+- **Ligações:** código de enlace para etiquetagem, com busca (RF21, RN18).
