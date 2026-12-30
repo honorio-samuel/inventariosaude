@@ -4,8 +4,8 @@
 
 | Etapa | Entrega | Previsão |
 |---|---|---|
-| 1. Requisitos | Requisitos e regras (v1.1) | Concluída |
-| 2. Casos de uso | Diagramas, 4 especificações e rastreabilidade | até 27/12 |
+| 1. Requisitos | Requisitos e regras (v1.3) | Concluída |
+| 2. Casos de uso | Diagramas, 4 especificações e rastreabilidade | Concluída |
 | 3. Classes | Diagrama de classes | 28 a 31/12 |
 | 4. Protótipo | Telas no Figma | 02 a 05/01 |
 | 5. JSON fake e base | Dados, contrato de repositório e estrutura Node.js + React | 06 e 07/01 |
@@ -25,7 +25,7 @@
 
 ## Nomes padronizados
 
-Local, Ativo, Interface, Medição, Ocorrência, Comentário, Ligação, Usuário, Registro de auditoria e Limites de saúde.
+Local, Tipo de local, Ativo, Tipo de ativo, Interface, Medição, Ocorrência, Comentário, Ligação, Cabo, Usuário, Registro de auditoria e Limites de saúde.
 
 ## Protótipo (Figma)
 
