@@ -9,7 +9,7 @@
 ## Fluxo principal
 
 1. O ator solicita a análise e escolhe a unidade.
-2. O sistema monta o grafo com os ativos e as ligações ativas (RN20).
+2. O sistema monta o grafo com os ativos e as ligações habilitadas (RN20).
 3. O sistema calcula os componentes conexos, os pontos de articulação e as pontes.
 4. O sistema apresenta o grafo com os resultados destacados e identificados por texto.
 
