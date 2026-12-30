@@ -4,6 +4,7 @@
 |---|---|---|---|
 | RF01 | Gerenciar locais | Inventário | |
 | RF02 | Consultar inventário | Inventário | |
+| RF24 | Gerenciar tipos | Inventário | |
 | RF03 | Manter ativos e interfaces | Inventário | |
 | RF04 | Desativar ou reativar ativo | Inventário | |
 | RF05 | Manter ativos e interfaces | Inventário | |
@@ -25,4 +26,5 @@
 | RF20 | Exportar inventário | Inventário | |
 | RF21 | Gerenciar ligações | Topologia | |
 | RF22 | Visualizar topologia | Topologia | |
+| RF25 | Gerenciar cabos | Topologia | |
 | RF23 | Analisar topologia; Simular falha | Topologia | [analisar-topologia](analisar-topologia.md) |
