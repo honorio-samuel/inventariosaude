@@ -34,10 +34,10 @@
 
 | De | Para | Exigência |
 |---|---|---|
-| Aberta | Em andamento | Responsável ativo |
+| Aberta | Em andamento | Responsável habilitado |
 | Em andamento | Resolvida | Descrição da solução |
 | Aberta ou Em andamento | Cancelada | Nenhuma |
-| Resolvida | Em andamento (reabertura) | Justificativa e responsável ativo |
+| Resolvida | Em andamento (reabertura) | Justificativa e responsável habilitado |
 
 ## Fluxos alternativos
 
