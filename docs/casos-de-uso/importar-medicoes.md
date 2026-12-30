@@ -1,16 +1,16 @@
 # Caso de uso: Importar medições
 
 - **Requisito:** RF08b
-- **Regras relacionadas:** RF09, RN14 a RN17, RC05
+- **Regras relacionadas:** RF09, RN08 a RN10, RN14 a RN17, RNF19, RC05
 - **Ator:** Técnico (o Administrador herda)
-- **Caso incluído:** Validar arquivo
+- **Casos incluídos:** Validar arquivo, Validar medição
 - **Pré-condições:** o ator entrou no sistema com perfil Técnico ou Administrador e possui um arquivo CSV ou JSON de medições.
 
 ## Fluxo principal
 
 1. O ator solicita a importação e seleciona o arquivo.
-2. O sistema executa o caso de uso Validar arquivo (formato, versão e campos obrigatórios).
-3. O sistema valida cada linha conforme as regras RN14 a RN17.
+2. O sistema executa o caso de uso Validar arquivo (tamanho, formato, versão e campos obrigatórios).
+3. Para cada linha, o sistema executa o caso de uso Validar medição (RN14 e RN15) e confere a interface e o ativo (RN10, RN17).
 4. O sistema exibe uma prévia com as linhas aceitas e rejeitadas, com os motivos.
 5. O ator confirma a importação.
 6. O sistema grava as linhas aceitas em um único lote.
@@ -23,11 +23,11 @@
 
 ## Exceções
 
-**E1. Arquivo ilegível ou incompatível (passo 2):** o sistema informa o motivo e encerra sem alterar os dados.
+**E1. Arquivo ilegível, incompatível ou acima do limite (passo 2):** o sistema informa o motivo, registra a falha na auditoria e encerra sem alterar os dados.
 
-**E2. Nenhuma linha aceita (passo 4):** o sistema exibe os motivos das rejeições, não oferece a confirmação e encerra sem alterar os dados.
+**E2. Nenhuma linha aceita (passo 4):** o sistema exibe os motivos das rejeições, não oferece a confirmação, registra a falha na auditoria e encerra sem alterar os dados.
 
-**E3. Falha na gravação (passo 6):** o sistema desfaz o lote, informa que nenhuma medição foi gravada e encerra o caso.
+**E3. Falha na gravação (passo 6):** o sistema desfaz o lote, informa que nenhuma medição foi gravada, tenta registrar a falha na auditoria e encerra o caso.
 
 ## Pós-condições
 
