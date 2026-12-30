@@ -4,7 +4,7 @@
 - **Regras relacionadas:** RF09, RN10, RN14 a RN16
 - **Ator:** Técnico (o Administrador herda)
 - **Caso Incluído:** Validar medição
-- **Pré-condições:** o ator entrou no sistema com perfil Técnico ou Administrador; existe uma interface ativa em um ativo não desativado.
+- **Pré-condições:** o ator entrou no sistema com perfil Técnico ou Administrador; existe uma interface habilitada em um ativo não desativado.
 
 ## Fluxo principal
 1. O ator solicita o registro de uma medição e escolhe a interface.
