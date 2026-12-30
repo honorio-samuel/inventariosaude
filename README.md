@@ -6,7 +6,7 @@ Sistema para mapear o que existe em uma rede, onde está e como está se comport
 
 | Etapa | Situação |
 |---|---|
-| 1. Requisitos | Concluída (v1.2) |
+| 1. Requisitos | Concluída (v1.3) |
 | 2. Casos de uso | Concluída |
 | 3. Diagrama de classes | A fazer |
 | 4. Protótipo no Figma | A fazer |
